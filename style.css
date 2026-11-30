@@ -158,3 +158,118 @@ button,input,select{font:inherit}button,a{-webkit-tap-highlight-color:transparen
   .creator-toolbar{gap:3px}
   .format-tool{min-width:31px;padding:4px}
 }
+
+/* Correção mobile — barras compactas e sempre horizontais */
+@media (max-width: 700px) {
+  .reader-toolbar,
+  .creator-toolbar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    gap: 4px;
+    padding: 6px;
+  }
+
+  .reader-toolbar > *,
+  .creator-toolbar > * {
+    flex-shrink: 0;
+  }
+
+  .reader-toolbar .primary-tool,
+  .creator-toolbar .primary-tool {
+    min-width: 40px;
+    padding: 5px 7px;
+  }
+
+  .reader-toolbar .primary-tool span,
+  .creator-toolbar .primary-tool span,
+  .creator-toolbar .toolbar-separator,
+  .creator-toolbar .format-select {
+    display: none !important;
+  }
+
+  .reader-toolbar .page-tools,
+  .reader-toolbar .zoom-tools {
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+
+  .reader-toolbar .page-counter {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .reader-toolbar .page-counter input {
+    width: 36px;
+    min-width: 36px;
+  }
+
+  .reader-toolbar .zoom-label {
+    min-width: 34px;
+    font-size: 11px;
+  }
+
+  .reader-toolbar .mobile-more-button,
+  .creator-toolbar .mobile-more-button {
+    display: inline-flex;
+    flex: 0 0 auto;
+    min-width: 48px;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+
+  .creator-toolbar .format-tool {
+    display: inline-flex;
+    flex: 0 0 36px;
+    width: 36px;
+    min-width: 36px;
+    padding: 4px;
+  }
+
+  .creator-layout {
+    flex-direction: row;
+    min-height: 0;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .creator-sidebar {
+    display: none !important;
+  }
+
+  .editor-area {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 360px) {
+  .reader-toolbar {
+    gap: 2px;
+    padding: 5px;
+  }
+
+  .reader-toolbar .tool-button {
+    min-height: 36px;
+    padding: 4px 5px;
+  }
+
+  .reader-toolbar .page-counter input {
+    width: 32px;
+    min-width: 32px;
+  }
+
+  .reader-toolbar .zoom-tools {
+    gap: 1px;
+  }
+}
