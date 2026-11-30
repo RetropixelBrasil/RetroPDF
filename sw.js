@@ -27,6 +27,7 @@ const ASSETS = [
   "./assets/arrow-right.png",
   "./assets/zoom-in.png",
   "./assets/zoom-out.png",
+  "./assets/home.png",
   "./assets/icon-192.png",
   "./assets/icon-512.png"
 ];
