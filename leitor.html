@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#245edb">
+  <title>Leitor — RetroPDF™</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body data-page="reader">
+<main class="window app-window reader-window">
+  <header class="titlebar">
+    <div class="titlebar-brand"><img class="titlebar-logo" src="assets/logo.png" alt="RetroPDF™"><span>RetroPDF™</span><span class="titlebar-subtitle">— Leitor de PDF</span></div>
+    <span class="titlebar-status" id="readerStatus">Pronto</span>
+  </header>
+
+  <nav class="desktop-menubar" aria-label="Menus principais">
+    <div class="menu"><button class="menu-trigger" aria-expanded="false">Arquivo</button><div class="menu-popover">
+      <button data-action="open-pdf">Abrir… <span>Ctrl+O</span></button><button data-action="download-pdf">Salvar cópia…</button><button data-action="print-pdf">Imprimir… <span>Ctrl+P</span></button><hr><a href="index.html">Página inicial</a>
+    </div></div>
+    <div class="menu"><button class="menu-trigger" aria-expanded="false">Editar</button><div class="menu-popover"><button data-action="copy-file-name">Copiar nome do arquivo</button></div></div>
+    <div class="menu"><button class="menu-trigger" aria-expanded="false">Visualizar</button><div class="menu-popover">
+      <button data-action="zoom-out">Diminuir zoom</button><button data-action="zoom-reset">Tamanho original</button><button data-action="zoom-in">Aumentar zoom</button><hr><button data-action="toggle-thumbnails">Mostrar/ocultar páginas</button><button data-action="fullscreen">Tela cheia</button>
+    </div></div>
+    <div class="menu"><button class="menu-trigger" aria-expanded="false">Ajuda</button><div class="menu-popover"><button data-open-about>Sobre</button><a href="https://retropixelbrasil.github.io/Retropixel/Suporte/RetroPDF.html" target="_blank" rel="noopener">Suporte</a></div></div>
+  </nav>
+
+  <div class="reader-toolbar toolbar">
+    <button class="tool-button primary-tool" id="openPdfButton"><img src="assets/folder-open.png" alt=""><span>Abrir PDF</span></button>
+    <div class="toolbar-group page-tools"><button class="tool-button icon-tool" id="previousPage" aria-label="Página anterior"><img src="assets/arrow-left.png" alt=""></button><label class="page-counter"><input id="pageNumber" type="number" min="1" value="1" aria-label="Número da página"><span>/</span><span id="pageCount">0</span></label><button class="tool-button icon-tool" id="nextPage" aria-label="Próxima página"><img src="assets/arrow-right.png" alt=""></button></div>
+    <div class="toolbar-group zoom-tools"><button class="tool-button icon-tool" id="zoomOut" aria-label="Diminuir zoom"><img src="assets/zoom-out.png" alt=""></button><span id="zoomLabel" class="zoom-label">100%</span><button class="tool-button icon-tool" id="zoomIn" aria-label="Aumentar zoom"><img src="assets/zoom-in.png" alt=""></button></div>
+    <button class="tool-button desktop-only" id="printPdf"><img src="assets/print.png" alt=""><span>Imprimir</span></button>
+    <button class="tool-button mobile-more-button" id="readerMoreButton" aria-expanded="false" aria-controls="readerMobileMenu">Mais</button>
+    <div class="mobile-menu-panel" id="readerMobileMenu" hidden><button data-action="download-pdf">Salvar cópia</button><button data-action="print-pdf">Imprimir</button><button data-action="toggle-thumbnails">Miniaturas</button><button data-action="fullscreen">Tela cheia</button><a href="index.html">Página inicial</a></div>
+  </div>
+
+  <div class="document-tabs"><button class="document-tab active" type="button" id="documentTab">Documento PDF</button></div>
+  <section class="reader-workspace">
+    <aside class="reader-sidebar" id="readerSidebar"><div class="sidebar-heading"><h2>Páginas</h2><button class="small-close" id="closeThumbnails" aria-label="Ocultar miniaturas">×</button></div><div id="thumbnailList" class="thumbnail-list"><p class="muted">As miniaturas aparecerão aqui.</p></div></aside>
+    <div class="pdf-stage"><div class="reader-empty" id="readerEmpty"><img src="assets/document-text.png" alt=""><h2>Vamos abrir um PDF?</h2><p>Escolha um documento do seu dispositivo para começar.</p><button class="classic-button" id="readerEmptyOpen">Selecionar PDF</button></div><div id="pdfPages" class="pdf-pages"></div></div>
+  </section>
+  <footer class="app-footer">
+    <div class="footer-links"><a href="#sobre" class="footer-link" data-open-about>Sobre</a><span>|</span><a href="termos.html">Termos de Serviço</a><span>|</span><a href="privacidade.html">Privacidade</a><span>|</span><a href="https://retropixelbrasil.github.io/Retropixel/Suporte/RetroPDF.html" target="_blank" rel="noopener">Ajuda</a></div>
+    <div><span id="readerFileName">Nenhum arquivo aberto</span> · © Retropixel™, <span data-current-year>2025-2026</span>. Todos os direitos reservados.</div>
+    <div class="credit-line">Todos os ícones, exceto as logos, foram feitos pela Aha-Soft (<a href="https://www.aha-soft.com/" target="_blank" rel="noopener">www.aha-soft.com</a>).</div>
+  </footer>
+  <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle"><div class="about-window"><header class="about-titlebar"><strong id="aboutTitle">Sobre o RetroPDF™</strong><button type="button" class="about-close" data-close-about aria-label="Fechar">×</button></header><div class="about-body"><div class="about-brand"><img src="assets/logo.png" alt="RetroPDF™"><div><h2>RetroPDF™</h2><p>Leitor e criador de PDF</p></div></div><dl class="about-details"><dt>Versão</dt><dd>1.0</dd><dt>Sobre</dt><dd>Um leitor e criador de PDF simples, gratuito e com visual retrô.</dd><dt>Autor</dt><dd>Retropixel™</dd><dt>Informações técnicas</dt><dd>HTML, CSS, JavaScript e PDF.js. Os documentos são processados localmente no navegador.</dd><dt>Copyright</dt><dd>© Retropixel™. Todos os direitos reservados.</dd><dt>Ícones</dt><dd>Ícones, exceto as logos, feitos pela Aha-Soft. © Aha-Soft.</dd></dl><div class="about-links"><a href="termos.html">Termos de Serviço</a><a href="privacidade.html">Política de Privacidade</a><a href="https://retropixelbrasil.github.io/Retropixel/Suporte/RetroPDF.html" target="_blank" rel="noopener">Suporte</a></div></div><footer class="about-actions"><button type="button" class="classic-button" data-close-about>OK</button></footer></div></dialog>
+</main>
+<input id="pdfFileInput" type="file" accept="application/pdf,.pdf" hidden>
+<script src="app.js"></script>
+</body>
+</html>

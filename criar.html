@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#245edb">
+  <title>Criar PDF — RetroPDF™</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body data-page="creator">
+<main class="window app-window creator-window">
+  <header class="titlebar"><div class="titlebar-brand"><img class="titlebar-logo" src="assets/logo.png" alt="RetroPDF™"><span>RetroPDF™</span><span class="titlebar-subtitle">— Criador de PDF</span></div><span class="titlebar-status">Editor</span></header>
+  <nav class="desktop-menubar" aria-label="Menus principais">
+    <div class="menu"><button class="menu-trigger" aria-expanded="false">Arquivo</button><div class="menu-popover"><button data-action="new-document">Novo documento <span>Ctrl+N</span></button><button data-action="export-pdf">Exportar PDF… <span>Ctrl+S</span></button><hr><a href="index.html">Página inicial</a></div></div>
+    <div class="menu"><button class="menu-trigger" aria-expanded="false">Editar</button><div class="menu-popover"><button data-command="undo">Desfazer <span>Ctrl+Z</span></button><button data-command="redo">Refazer <span>Ctrl+Y</span></button><hr><button data-command="removeFormat">Limpar formatação</button></div></div>
+    <div class="menu"><button class="menu-trigger" aria-expanded="false">Inserir</button><div class="menu-popover"><button data-action="insert-image">Imagem…</button><button data-action="insert-page">Nova página</button></div></div>
+    <div class="menu"><button class="menu-trigger" aria-expanded="false">Formatar</button><div class="menu-popover"><button data-command="bold">Negrito</button><button data-command="italic">Itálico</button><button data-command="underline">Sublinhado</button><hr><button data-action="align-left">Alinhar à esquerda</button><button data-action="align-center">Centralizar</button><button data-action="align-right">Alinhar à direita</button></div></div>
+    <div class="menu"><button class="menu-trigger" aria-expanded="false">Ajuda</button><div class="menu-popover"><button data-open-about>Sobre</button><a href="https://retropixelbrasil.github.io/Retropixel/Suporte/RetroPDF.html" target="_blank" rel="noopener">Suporte</a></div></div>
+  </nav>
+  <div class="creator-toolbar toolbar">
+    <button class="tool-button primary-tool" id="exportPdfButton"><img src="assets/save.png" alt=""><span>Exportar PDF</span></button>
+    <span class="toolbar-separator"></span>
+    <button class="tool-button format-tool" data-command="bold" aria-label="Negrito"><b>B</b></button><button class="tool-button format-tool" data-command="italic" aria-label="Itálico"><i>I</i></button><button class="tool-button format-tool" data-command="underline" aria-label="Sublinhado"><u>U</u></button>
+    <select id="fontFamily" class="format-select" aria-label="Tipo de fonte"><option value="Arial">Arial</option><option value="Tahoma">Tahoma</option><option value="Georgia">Georgia</option><option value="Times New Roman">Times New Roman</option><option value="Courier New">Courier New</option></select>
+    <select id="fontSize" class="format-select size-select" aria-label="Tamanho da fonte"><option value="2">10</option><option value="3" selected>12</option><option value="4">14</option><option value="5">18</option><option value="6">24</option><option value="7">32</option></select>
+    <button class="tool-button desktop-only" id="insertImageButton"><img src="assets/pencil.png" alt=""><span>Imagem</span></button><button class="tool-button desktop-only" id="insertPageButton">Nova página</button>
+    <button class="tool-button mobile-more-button" id="creatorMoreButton" aria-expanded="false" aria-controls="creatorMobileMenu">Mais</button>
+    <div class="mobile-menu-panel" id="creatorMobileMenu" hidden><button data-action="new-document">Novo documento</button><button data-action="insert-image">Inserir imagem</button><button data-action="insert-page">Nova página</button><button data-command="undo">Desfazer</button><button data-command="redo">Refazer</button><button data-command="removeFormat">Limpar formatação</button><a href="index.html">Página inicial</a></div>
+  </div>
+  <div class="creator-layout">
+    <aside class="creator-sidebar"><h2>Meu documento</h2><label for="documentTitle">Nome do arquivo</label><input id="documentTitle" type="text" value="Meu documento" maxlength="100"><div class="sidebar-note">Selecione um trecho para formatá-lo. O documento será processado no seu dispositivo.</div><div class="document-stats">Páginas: <strong id="estimatedPages">1</strong></div></aside>
+    <section class="editor-area" id="editorArea"><div class="editor-toolbar-note">Área de edição</div><div id="documentEditor" class="document-editor" aria-label="Documento"><section class="document-page" contenteditable="true" spellcheck="true" aria-label="Página 1"><h1>Meu documento</h1><p>Comece a escrever aqui...</p></section></div></section>
+  </div>
+  <footer class="app-footer"><div class="footer-links"><a href="#sobre" class="footer-link" data-open-about>Sobre</a><span>|</span><a href="termos.html">Termos de Serviço</a><span>|</span><a href="privacidade.html">Privacidade</a><span>|</span><a href="https://retropixelbrasil.github.io/Retropixel/Suporte/RetroPDF.html" target="_blank" rel="noopener">Ajuda</a></div><div>© Retropixel™, <span data-current-year>2025-2026</span>. Todos os direitos reservados.</div><div class="credit-line">Todos os ícones, exceto as logos, foram feitos pela Aha-Soft (<a href="https://www.aha-soft.com/" target="_blank" rel="noopener">www.aha-soft.com</a>).</div></footer>
+  <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle"><div class="about-window"><header class="about-titlebar"><strong id="aboutTitle">Sobre o RetroPDF™</strong><button type="button" class="about-close" data-close-about aria-label="Fechar">×</button></header><div class="about-body"><div class="about-brand"><img src="assets/logo.png" alt="RetroPDF™"><div><h2>RetroPDF™</h2><p>Leitor e criador de PDF</p></div></div><dl class="about-details"><dt>Versão</dt><dd>1.0</dd><dt>Sobre</dt><dd>Um leitor e criador de PDF simples, gratuito e com visual retrô.</dd><dt>Autor</dt><dd>Retropixel™</dd><dt>Informações técnicas</dt><dd>HTML, CSS, JavaScript e html2pdf.js. Os documentos são processados localmente no navegador.</dd><dt>Copyright</dt><dd>© Retropixel™. Todos os direitos reservados.</dd><dt>Ícones</dt><dd>Ícones, exceto as logos, feitos pela Aha-Soft. © Aha-Soft.</dd></dl><div class="about-links"><a href="termos.html">Termos de Serviço</a><a href="privacidade.html">Política de Privacidade</a><a href="https://retropixelbrasil.github.io/Retropixel/Suporte/RetroPDF.html" target="_blank" rel="noopener">Suporte</a></div></div><footer class="about-actions"><button type="button" class="classic-button" data-close-about>OK</button></footer></div></dialog>
+</main>
+<input id="imageInput" type="file" accept="image/*" hidden>
+<script src="app.js"></script>
+</body>
+</html>

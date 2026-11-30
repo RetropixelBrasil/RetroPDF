@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#245edb">
+  <title>RetroPDF™</title>
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+  <main class="window home-window">
+    <header class="titlebar">
+      <div class="titlebar-brand"><img class="titlebar-logo" src="assets/logo.png" alt="RetroPDF™"> <span>RetroPDF™</span></div>
+    </header>
+    <nav class="toolbar home-toolbar" aria-label="Ações principais">
+      <button class="tool-button" id="openPdfButton"><img src="assets/folder-open.png" alt=""> Abrir PDF</button>
+      <a class="tool-button" href="criar.html"><img src="assets/document-new.png" alt=""> Criar PDF</a>
+    </nav>
+    <section class="page-content">
+      <div class="welcome-block">
+        <h1>Bem-vindo ao RetroPDF!</h1>
+        <p>Leia, crie e organize seus documentos PDF de maneira simples e gratuita.</p>
+      </div>
+      <div class="home-actions">
+        <article class="action-card">
+          <img class="action-illustration" src="assets/folder-open.png" alt="">
+          <div><h2>Abrir PDF</h2><p>Abra um documento PDF armazenado no seu dispositivo.</p>
+            <button class="classic-button" id="openPdfCard">Selecionar arquivo…</button></div>
+        </article>
+        <article class="action-card">
+          <img class="action-illustration" src="assets/document-new.png" alt="">
+          <div><h2>Criar PDF</h2><p>Crie documentos com textos, imagens e formatação.</p>
+            <a class="classic-button" href="criar.html">Criar documento</a></div>
+        </article>
+      </div>
+      <section class="recent-section">
+        <div class="section-heading"><h2>Documentos recentes</h2><button class="text-button" id="clearRecentButton">Limpar lista</button></div>
+        <div class="recent-list" id="recentList"></div>
+      </section>
+    </section>
+    <footer class="app-footer">
+  <div class="footer-links"><a href="#sobre" class="footer-link" data-open-about>Sobre</a><span>|</span><a href="termos.html">Termos de Serviço</a><span>|</span><a href="privacidade.html">Privacidade</a><span>|</span><a href="https://retropixelbrasil.github.io/Retropixel/Suporte/RetroPDF.html" target="_blank" rel="noopener">Ajuda</a></div>
+  <div>© Retropixel™, <span data-current-year>2025-2026</span>. Todos os direitos reservados.</div>
+  <div class="credit-line">Todos os ícones, exceto as logos, foram feitos pela Aha-Soft (<a href="https://www.aha-soft.com/" target="_blank" rel="noopener">www.aha-soft.com</a>).</div>
+</footer>
+  
+  <dialog class="about-dialog" id="aboutDialog" aria-labelledby="aboutTitle">
+    <div class="about-window">
+      <header class="about-titlebar"><strong id="aboutTitle">Sobre o RetroPDF™</strong><button type="button" class="about-close" data-close-about aria-label="Fechar">×</button></header>
+      <div class="about-body">
+        <div class="about-brand"><img src="assets/logo.png" alt="RetroPDF™"><div><h2>RetroPDF™</h2><p>Leitor e criador de PDF</p></div></div>
+        <dl class="about-details">
+          <dt>Versão</dt><dd>1.0</dd>
+          <dt>Sobre</dt><dd>Um leitor e criador de PDF simples, gratuito e com visual retrô.</dd>
+          <dt>Autor</dt><dd>Retropixel™</dd>
+          <dt>Informações técnicas</dt><dd>HTML, CSS, JavaScript, PDF.js e html2pdf.js. Os documentos são processados localmente no navegador.</dd>
+          <dt>Copyright</dt><dd>© Retropixel™. Todos os direitos reservados.</dd>
+          <dt>Ícones</dt><dd>Ícones, exceto as logos, feitos pela Aha-Soft. © Aha-Soft.</dd>
+        </dl>
+        <div class="about-links"><a href="termos.html">Termos de Serviço</a><a href="privacidade.html">Política de Privacidade</a><a href="https://retropixelbrasil.github.io/Retropixel/Suporte/RetroPDF.html" target="_blank" rel="noopener">Suporte</a></div>
+      </div>
+      <footer class="about-actions"><button type="button" class="classic-button" data-close-about>OK</button></footer>
+    </div>
+  </dialog>
+
+</main>
+  <input id="pdfFileInput" type="file" accept="application/pdf,.pdf" hidden>
+  <script src="app.js"></script>
+</body>
+</html>
