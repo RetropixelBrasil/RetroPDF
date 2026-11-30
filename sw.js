@@ -1,16 +1,17 @@
-
 const CACHE_VERSION = "retropdf-v1";
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
 const APP_FILES = [
-  "./",
-  "./index.html",
-  "./leitor.html",
-  "./criar.html",
-  "./style.css",
-  "./app.js",
-  "./manifest.webmanifest"
+    "./",
+    "./index.html",
+    "./leitor.html",
+    "./criar.html",
+    "./termos.html",
+    "./privacidade.html",
+    "./style.css",
+    "./app.js",
+    "./manifest.webmanifest"
 ];
 
 const ASSETS = [
