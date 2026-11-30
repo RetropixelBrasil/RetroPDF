@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#245edb">
   <title>Leitor — RetroPDF™</title>
   <link rel="icon" type="image/png" href="assets/icon.png">
   <link rel="stylesheet" href="style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#008080">
 </head>
 <body data-page="reader">
 <main class="window app-window reader-window">
@@ -50,5 +51,22 @@
 </main>
 <input id="pdfFileInput" type="file" accept="application/pdf,.pdf" hidden>
 <script src="app.js"></script>
+
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js", {
+            scope: "./"
+        })
+        .then((registration) => {
+            console.log("RetroPDF™: Service Worker registrado!", registration);
+        })
+        .catch((error) => {
+            console.error("Erro ao registrar Service Worker:", error);
+        });
+    });
+}
+</script>
+
 </body>
 </html>
